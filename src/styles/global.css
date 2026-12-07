@@ -246,6 +246,14 @@ td { height: 48px; padding: 0 10px; border-top: 1px solid #f1f0f5; color: #73728
 .api-footnote { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 12px; color: #858496; border: 1px solid #eeedf3; border-radius: 8px; background: #fff; font-size: 9px; }
 .api-footnote svg { color: #8274ce; }
 .api-footnote b { color: #5e568f; }
+.modal-practice-panel { display: flex; align-items: center; gap: 17px; padding: 22px; }
+.modal-practice-art { width: 52px; height: 52px; display: grid; flex: 0 0 auto; place-items: center; color: #7564cb; border-radius: 13px; background: #f0edfc; }
+.modal-practice-copy { max-width: 470px; }
+.modal-practice-copy h2 { margin: 10px 0 6px; color: #333248; font: 700 14px "Manrope", sans-serif; }
+.modal-practice-copy p, .modal-practice-content p { color: #8d8c9c; font-size: 9px; line-height: 1.65; }
+.modal-practice-copy p { margin: 0 0 14px; }
+.modal-practice-content { margin-top: 2px; }
+.modal-practice-content p { margin: 0 0 15px; }
 
 @media (min-width: 1500px) {
   .page-content { padding-right: 56px; padding-left: 56px; }
@@ -288,6 +296,7 @@ td { height: 48px; padding: 0 10px; border-top: 1px solid #f1f0f5; color: #73728
   .endpoint-panel { padding: 14px; }
   .endpoint-group-label { margin-top: 14px; }
   .state-practice-grid { grid-template-columns: 1fr; }
+  .modal-practice-panel { align-items: flex-start; padding: 15px; }
   .scenario-progress { width: 60px; }
   .scenario-tag { display: none; }
   .state-dock { right: 9px; bottom: 8px; }

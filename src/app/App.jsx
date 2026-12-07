@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { Activity, FlaskConical, Globe2, LayoutDashboard } from "lucide-react";
+import { Activity, FlaskConical, Globe2, LayoutDashboard, MessageSquare } from "lucide-react";
 import AppLayout from "../components/layout/AppLayout.jsx";
 import Sidebar from "../components/layout/Sidebar.jsx";
 import Topbar from "../components/layout/Topbar.jsx";
 import ApiExplorerPage from "../pages/ApiExplorerPage.jsx";
+import ModalPlaygroundPage from "../pages/ModalPlaygroundPage.jsx";
 import OverviewPage from "../pages/OverviewPage.jsx";
 import StateManagementPage from "../pages/StateManagementPage.jsx";
 import UiPlaygroundPage from "../pages/UiPlaygroundPage.jsx";
@@ -15,6 +16,7 @@ const navigation = [
   { label: "UI playground", icon: FlaskConical },
   { label: "API explorer", icon: Globe2 },
   { label: "State management", icon: Activity },
+  { label: "Modal playground", icon: MessageSquare },
 ];
 
 function App() {
@@ -37,6 +39,8 @@ function App() {
         return <ApiExplorerPage />;
       case "State management":
         return <StateManagementPage />;
+      case "Modal playground":
+        return <ModalPlaygroundPage />;
       default:
         return <OverviewPage {...pageProps} />;
     }

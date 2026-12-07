@@ -27,7 +27,9 @@ def test_directory_search_add_and_remove_member(driver):
 
     wait.until(EC.text_to_be_present_in_element((By.TAG_NAME, "tbody"), name))
     added_row = driver.find_element(By.XPATH, f"//tr[.//strong[text()='{name}']]")
-    added_row.find_element(By.CSS_SELECTOR, "button[aria-label^='Remove']").click()
+    remove_button = added_row.find_element(By.CSS_SELECTOR, "button[aria-label^='Remove']")
+    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", remove_button)
+    wait.until(EC.element_to_be_clickable(remove_button)).click()
     wait.until(EC.invisibility_of_element(added_row))
     assert name not in driver.find_element(By.TAG_NAME, "tbody").text
 
@@ -55,3 +57,17 @@ def test_api_explorer_sends_request_to_backend(driver):
     response = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[data-testid="api-response"]')))
     assert '"service": "orbit-qa-api"' in response.text
     assert driver.find_element(By.CSS_SELECTOR, ".response-status").text == "200 OK"
+
+
+def test_modal_playground_dialog_opens_and_closes(driver):
+    wait = WebDriverWait(driver, 10)
+    driver.get(BASE_URL)
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="nav-modal-playground"]').click()
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="open-practice-modal"]').click()
+
+    modal = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[data-testid="practice-modal"]')))
+    assert modal.get_attribute("role") == "dialog"
+    assert "Ready to practice?" in modal.text
+
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="close-practice-modal"]').click()
+    wait.until(EC.invisibility_of_element(modal))

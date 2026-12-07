@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { ArrowRight, Users, X } from "lucide-react";
+import { ArrowRight, Users } from "lucide-react";
+import Modal from "../ui/Modal.jsx";
 
 const emptyForm = { name: "", email: "", role: "Viewer" };
 
@@ -18,15 +19,7 @@ export default function AddMemberDialog({ onClose, onSubmit }) {
   }
 
   return (
-    <div className="modal-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <section className="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-        <div className="modal-header">
-          <div>
-            <span className="modal-icon"><Users size={18} /></span>
-            <div><h2 id="modal-title">Add a team member</h2><p>Fill in the details to add someone new.</p></div>
-          </div>
-          <button onClick={onClose} className="icon-button" aria-label="Close dialog"><X size={17} /></button>
-        </div>
+    <Modal open title="Add a team member" description="Fill in the details to add someone new." icon={Users} onClose={onClose}>
         <form onSubmit={submitForm} data-testid="add-user-form">
           <label className="form-label">Full name
             <input name="name" value={form.name} onChange={updateField} required placeholder="e.g. Taylor Kim" autoFocus data-testid="new-user-name" />
@@ -44,7 +37,6 @@ export default function AddMemberDialog({ onClose, onSubmit }) {
             <button type="submit" className="primary-button" data-testid="submit-user">Add member <ArrowRight size={14} /></button>
           </div>
         </form>
-      </section>
-    </div>
+    </Modal>
   );
 }

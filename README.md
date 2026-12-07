@@ -5,7 +5,7 @@ A small React + Vite website for practicing browser automation with Python/Selen
 ## Frontend structure
 
 - `src/app/` — app shell and Redux store setup
-- `src/pages/` — overview, UI playground, API explorer, and state-management screens
+- `src/pages/` — overview, UI, API, state-management, and modal playground screens
 - `src/components/` — shared layout, UI, and feature-focused React components
 - `src/features/cart/` — Redux Toolkit cart slice and actions
 - `src/context/` — shared Context-powered automation workflow
@@ -54,4 +54,5 @@ The Selenium tests run headlessly by default. Override the app/API addresses wit
 - Search the team table, add a member through the dialog, then remove that member.
 - Navigate to **API explorer**, send requests, edit the request body, and inspect status codes and JSON responses.
 - Use **State management** to observe Redux cart updates and run the Context workflow.
+- Use **Modal playground** to automate dialog open, inspect, and dismiss interactions.
 - Use stable `data-testid` attributes for Selenium locators, or practice locating controls by accessible role, label, and visible text.
