@@ -1,3 +1,5 @@
+import { Terminal } from "lucide-react";
+
 export default function ApiResponse({ response, requestError }) {
   return (
     <section className="panel response-panel">
@@ -11,7 +13,7 @@ export default function ApiResponse({ response, requestError }) {
         <pre className="response-code" data-testid="api-response">{JSON.stringify(response.body, null, 2)}</pre>
       ) : (
         <div className="response-empty">
-          <span aria-hidden="true">⌘</span><strong>Nothing to show yet</strong><small>Send a request to inspect its response.</small>
+          <span><Terminal size={19} /></span><strong>Nothing to show yet</strong><small>Send a request to inspect its response.</small>
         </div>
       )}
     </section>

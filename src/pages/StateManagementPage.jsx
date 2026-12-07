@@ -3,6 +3,7 @@ import { Activity, Code2, LoaderCircle, Play, Plus, ShoppingBag } from "lucide-r
 import { useAutomation } from "../context/AutomationContext.jsx";
 import { addItem, clearCart, removeItem } from "../features/cart/cartSlice.js";
 import PageHeading from "../components/layout/PageHeading.jsx";
+import PracticeStats from "../components/overview/PracticeStats.jsx";
 import Panel from "../components/ui/Panel.jsx";
 
 export default function StateManagementPage() {
@@ -13,6 +14,7 @@ export default function StateManagementPage() {
   return (
     <>
       <PageHeading title="State management" description="See shared Redux and Context state update in real time." />
+      <PracticeStats />
       <section className="state-practice-grid">
         <Panel className="state-practice-card">
           <div className="panel-heading"><div><h2>Redux cart controls</h2><p>Global state shared across the app</p></div><span className="state-chip">REDUX</span></div>
