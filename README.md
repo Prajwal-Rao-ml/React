@@ -61,4 +61,4 @@ python -m pip install -r requirements.txt
 pytest
 ```
 
-The tests cover the ERP API directly and exercise browser workflows for dashboard data, API-backed customer and order forms, inventory search, dialog dismissal, internal navigation, and the embedded report iframe. Chrome runs headlessly by default; set `HEADLESS=0` to show the browser. Override the defaults with `BASE_URL` and `API_BASE_URL` when the app or API uses different addresses.
+The tests cover the ERP API directly and exercise browser workflows for dashboard data, API-backed customer and order forms, inventory search, dialog dismissal, internal navigation, and the embedded report iframe. Selenium opens Chrome in visible GUI mode. Override the app or API addresses with `BASE_URL` and `API_BASE_URL` if needed.
