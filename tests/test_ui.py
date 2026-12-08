@@ -1,73 +1,109 @@
-import os
 import uuid
 
+import requests
 from selenium.webdriver.common.by import By
+from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
 from selenium.webdriver.support.ui import WebDriverWait
 
 
-BASE_URL = os.getenv("BASE_URL", "http://localhost:5173")
-
-
-def test_directory_search_add_and_remove_member(driver):
+def test_dashboard_renders_live_erp_summary(driver, base_url, api_base_url):
     wait = WebDriverWait(driver, 10)
-    driver.get(BASE_URL)
-    search = driver.find_element(By.CSS_SELECTOR, '[data-testid="user-search"]')
-    search.send_keys("Jordan")
-    assert len(driver.find_elements(By.CSS_SELECTOR, "tbody tr[data-testid^='user-row-']")) == 1
-    assert "Jordan Lee" in driver.find_element(By.TAG_NAME, "tbody").text
+    driver.get(base_url)
 
-    search.clear()
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="open-add-user"]').click()
-    name = f"Taylor {uuid.uuid4().hex[:6]}"
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="new-user-name"]').send_keys(name)
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="new-user-email"]').send_keys(f"{uuid.uuid4().hex}@example.com")
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="new-user-role"]').send_keys("Editor")
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="submit-user"]').click()
-
-    wait.until(EC.text_to_be_present_in_element((By.TAG_NAME, "tbody"), name))
-    added_row = driver.find_element(By.XPATH, f"//tr[.//strong[text()='{name}']]")
-    remove_button = added_row.find_element(By.CSS_SELECTOR, "button[aria-label^='Remove']")
-    driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", remove_button)
-    wait.until(EC.element_to_be_clickable(remove_button)).click()
-    wait.until(EC.invisibility_of_element(added_row))
-    assert name not in driver.find_element(By.TAG_NAME, "tbody").text
+    wait.until(EC.text_to_be_present_in_element((By.CSS_SELECTOR, ".erp-metric-grid"), "$128,430"))
+    assert "Good morning, Alex" in driver.find_element(By.TAG_NAME, "h1").text
+    latest_order_id = requests.get(f"{api_base_url}/orders", timeout=5).json()["data"][0]["id"]
+    assert latest_order_id in driver.find_element(By.CSS_SELECTOR, ".orders-panel").text
+    assert driver.find_element(By.CSS_SELECTOR, '[aria-label="Monthly revenue trend, January to December"]')
 
 
-def test_redux_and_context_controls(driver):
-    wait = WebDriverWait(driver, 5)
-    driver.get(BASE_URL)
-    count = driver.find_element(By.CSS_SELECTOR, '[data-testid="cart-count"]')
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="add-cart-item"]').click()
-    assert count.text == "1"
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="clear-cart"]').click()
-    assert count.text == "0"
-
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="nav-state-management"]').click()
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="run-context-workflow"]').click()
-    wait.until(EC.text_to_be_present_in_element((By.CSS_SELECTOR, ".context-demo"), "1 successful run"))
-
-
-def test_api_explorer_sends_request_to_backend(driver):
+def test_sales_order_form_posts_to_api(driver, base_url, api_base_url):
     wait = WebDriverWait(driver, 10)
-    driver.get(BASE_URL)
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="nav-api-explorer"]').click()
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="endpoint-get-health"]').click()
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="send-api-request"]').click()
-    response = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[data-testid="api-response"]')))
-    assert '"service": "orbit-qa-api"' in response.text
-    assert driver.find_element(By.CSS_SELECTOR, ".response-status").text == "200 OK"
+    customer_name = f"UI Order {uuid.uuid4().hex[:8]}"
+    driver.get(f"{base_url}/#/sales-orders")
 
-
-def test_modal_playground_dialog_opens_and_closes(driver):
-    wait = WebDriverWait(driver, 10)
-    driver.get(BASE_URL)
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="nav-modal-playground"]').click()
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="open-practice-modal"]').click()
-
-    modal = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[data-testid="practice-modal"]')))
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="open-record-form"]').click()
+    modal = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[data-testid="erp-record-modal"]')))
     assert modal.get_attribute("role") == "dialog"
-    assert "Ready to practice?" in modal.text
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="record-customer"]').send_keys(customer_name)
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="record-total"]').send_keys("245.75")
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="record-items"]').clear()
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="record-items"]').send_keys("3")
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="submit-erp-record"]').click()
 
-    driver.find_element(By.CSS_SELECTOR, '[data-testid="close-practice-modal"]').click()
+    wait.until(EC.text_to_be_present_in_element((By.CSS_SELECTOR, ".erp-table tbody"), customer_name))
+    created_order = next(
+        order
+        for order in requests.get(f"{api_base_url}/orders", timeout=5).json()["data"]
+        if order["customer"] == customer_name
+    )
+    assert created_order["total"] == 245.75
+    assert created_order["items"] == 3
     wait.until(EC.invisibility_of_element(modal))
+
+
+def test_customer_form_posts_to_api_and_updates_customer_table(driver, base_url, api_base_url):
+    wait = WebDriverWait(driver, 10)
+    unique = uuid.uuid4().hex[:8]
+    customer_name = f"UI Customer {unique}"
+    email = f"{unique}@example.com"
+    company = f"UI Company {unique}"
+    driver.get(f"{base_url}/#/customers")
+
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="open-record-form"]').click()
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="record-name"]').send_keys(customer_name)
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="record-email"]').send_keys(email)
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="record-company"]').send_keys(company)
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="submit-erp-record"]').click()
+
+    wait.until(EC.text_to_be_present_in_element((By.CSS_SELECTOR, ".erp-table tbody"), email))
+    response = requests.get(
+        f"{api_base_url}/customers",
+        params={"search": unique},
+        timeout=5,
+    )
+    assert response.status_code == 200
+    assert any(customer["email"] == email for customer in response.json()["data"])
+
+
+def test_customer_modal_can_be_dismissed_with_escape(driver, base_url):
+    wait = WebDriverWait(driver, 10)
+    driver.get(f"{base_url}/#/customers")
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="open-record-form"]').click()
+    modal = wait.until(EC.visibility_of_element_located((By.CSS_SELECTOR, '[data-testid="erp-record-modal"]')))
+
+    driver.find_element(By.TAG_NAME, "body").send_keys(Keys.ESCAPE)
+
+    wait.until(EC.invisibility_of_element(modal))
+
+
+def test_report_iframe_and_internal_redirect(driver, base_url):
+    wait = WebDriverWait(driver, 10)
+    driver.get(f"{base_url}/#/reports")
+    wait.until(EC.frame_to_be_available_and_switch_to_it((By.CSS_SELECTOR, '[data-testid="report-preview-frame"]')))
+
+    report_name = f"Automation report {uuid.uuid4().hex[:6]}"
+    report_input = wait.until(EC.element_to_be_clickable((By.ID, "report-name")))
+    report_input.click()
+    report_input.send_keys(report_name)
+    driver.find_element(By.CSS_SELECTOR, 'button[type="submit"]').click()
+    wait.until(EC.text_to_be_present_in_element((By.ID, "result"), f"Preview ready: {report_name}"))
+
+    driver.switch_to.default_content()
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="open-finance-report"]').click()
+    wait.until(EC.url_contains("#/finance"))
+    wait.until(EC.text_to_be_present_in_element((By.TAG_NAME, "h1"), "Finance"))
+
+
+def test_inventory_search_filters_loaded_api_data(driver, base_url):
+    wait = WebDriverWait(driver, 10)
+    driver.get(f"{base_url}/#/inventory")
+    wait.until(EC.text_to_be_present_in_element((By.CSS_SELECTOR, ".erp-table tbody"), "Studio desk lamp"))
+    search = driver.find_element(By.CSS_SELECTOR, '[aria-label="Search inventory"]')
+    search.send_keys("floor lamp")
+
+    wait.until(EC.text_to_be_present_in_element((By.CSS_SELECTOR, ".erp-table tbody"), "Arc floor lamp"))
+    rows = driver.find_elements(By.CSS_SELECTOR, ".erp-table tbody tr")
+    assert len(rows) == 1
+    assert "Arc floor lamp" in rows[0].text

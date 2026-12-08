@@ -44,4 +44,21 @@ Business records are held in memory and reset when the API server restarts. Cust
 - `src/styles/` — global application styles
 - `data/mock/` — shared seed records and report-preview fixture
 
-Python/Selenium tests are in `tests/`. The website has been refactored for the ERP workflow; its test suite is intentionally unchanged in this refactor step and is to be updated separately.
+Python/Selenium tests are in `tests/`.
+
+## Run the ERP tests
+
+Start the frontend and API in one terminal:
+
+```bash
+npm run dev:all
+```
+
+In another terminal, install the Python test dependencies and run the suite:
+
+```bash
+python -m pip install -r requirements.txt
+pytest
+```
+
+The tests cover the ERP API directly and exercise browser workflows for dashboard data, API-backed customer and order forms, inventory search, dialog dismissal, internal navigation, and the embedded report iframe. Chrome runs headlessly by default; set `HEADLESS=0` to show the browser. Override the defaults with `BASE_URL` and `API_BASE_URL` when the app or API uses different addresses.

@@ -14,5 +14,17 @@ def driver():
     options.add_argument("--disable-dev-shm-usage")
     browser = webdriver.Chrome(options=options)
     browser.set_window_size(1440, 1000)
-    yield browser
-    browser.quit()
+    try:
+        yield browser
+    finally:
+        browser.quit()
+
+
+@pytest.fixture
+def base_url():
+    return os.getenv("BASE_URL", "http://localhost:5173").rstrip("/")
+
+
+@pytest.fixture
+def api_base_url():
+    return os.getenv("API_BASE_URL", "http://localhost:3001/api").rstrip("/")
