@@ -24,7 +24,7 @@ let nextOrderId = Math.max(...orders.map((order) => Number(order.id.split("-")[1
 const inventory = structuredClone(mockInventory);
 
 app.get("/api/health", (_req, res) => {
-  res.json({ status: "ok", service: "orbit-qa-api", timestamp: new Date().toISOString() });
+  res.json({ status: "ok", service: "northstar-erp-api", timestamp: new Date().toISOString() });
 });
 
 app.get("/api/dashboard/summary", (_req, res) => {
@@ -144,5 +144,5 @@ app.use((err, _req, res, _next) => {
 });
 
 app.listen(port, () => {
-  console.log(`Orbit QA API listening on http://localhost:${port}`);
+  console.log(`Northstar ERP API listening on http://localhost:${port}`);
 });

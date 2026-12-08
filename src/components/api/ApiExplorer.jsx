@@ -4,8 +4,9 @@ import Panel from "../ui/Panel.jsx";
 import ApiResponse from "./ApiResponse.jsx";
 import EndpointList from "./EndpointList.jsx";
 import RequestBuilder from "./RequestBuilder.jsx";
+import { mockApiBodies } from "../../../data/mock/seedData.js";
 
-const defaultBody = '{\n  "name": "Taylor Kim",\n  "email": "taylor@example.com",\n  "role": "Editor"\n}';
+const defaultBody = JSON.stringify(mockApiBodies.createUser, null, 2);
 
 export default function ApiExplorer() {
   const [method, setMethod] = useState("GET");
@@ -37,7 +38,7 @@ export default function ApiExplorer() {
     setMethod(nextMethod);
     setPath(nextPath);
     if (nextPath === "/api/users" && nextMethod === "POST") setBody(defaultBody);
-    else if (nextPath === "/api/echo") setBody('{\n  "message": "Hello from Orbit QA"\n}');
+    else if (nextPath === "/api/echo") setBody(JSON.stringify(mockApiBodies.echo, null, 2));
   }
 
   return (

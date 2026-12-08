@@ -40,3 +40,22 @@ export const mockDashboard = {
   lowStock: 12,
   revenueTrend: [42, 58, 49, 72, 64, 83, 75, 96, 71, 88, 79, 100],
 };
+
+export const mockApiEndpoints = [
+  ["GET", "/api/health", "Health check"],
+  ["GET", "/api/users", "List team members"],
+  ["POST", "/api/users", "Create team member"],
+  ["GET", "/api/products", "Browse products"],
+  ["POST", "/api/echo", "Echo request body"],
+];
+
+export const mockApiBodies = {
+  createUser: {
+    name: "Taylor Kim",
+    email: "taylor@example.com",
+    role: "Editor",
+  },
+  echo: {
+    message: "Hello from Orbit QA",
+  },
+};
