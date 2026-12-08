@@ -67,12 +67,9 @@ function App() {
   const pageProps = { onNotify: setToast, onNavigate: navigateTo };
 
   function renderPage() {
-    switch (activePage) {
-      default:
-        return activePage === "Dashboard"
-          ? <OverviewPage {...pageProps} />
-          : <ERPModulePage page={activePage} {...pageProps} />;
-    }
+    return activePage === "Dashboard"
+      ? <OverviewPage {...pageProps} />
+      : <ERPModulePage page={activePage} {...pageProps} />;
   }
 
   return (

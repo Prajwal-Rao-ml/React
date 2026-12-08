@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <style>
+      body { margin: 0; padding: 24px; color: #25283a; background: #fff; font: 14px Arial, sans-serif; }
+      h2 { margin: 0 0 6px; font-size: 18px; }
+      p { color: #77798a; font-size: 12px; }
+      label { display: block; margin: 18px 0 6px; font-size: 12px; font-weight: 600; }
+      input { width: 100%; box-sizing: border-box; padding: 10px; border: 1px solid #dedfe8; border-radius: 6px; }
+      button { margin-top: 12px; padding: 10px 14px; color: white; border: 0; border-radius: 6px; background: #5847c2; font-weight: 600; cursor: pointer; }
+      #result { display: none; padding: 10px; color: #5242a8; border-radius: 6px; background: #f2efff; }
+    </style>
+  </head>
+  <body>
+    <h2>Quarterly revenue report</h2>
+    <p>Preview and prepare a report for your workspace.</p>
+    <form id="report-form">
+      <label for="report-name">Report name</label>
+      <input id="report-name" name="reportName" placeholder="e.g. Q4 revenue summary" required>
+      <button type="submit">Generate preview</button>
+    </form>
+    <p id="result" role="status"></p>
+    <script>
+      document.getElementById("report-form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const result = document.getElementById("result");
+        result.textContent = `Preview ready: ${document.getElementById("report-name").value}`;
+        result.style.display = "block";
+      });
+    </script>
+  </body>
+</html>

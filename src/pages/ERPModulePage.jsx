@@ -11,9 +11,10 @@ import {
   Users,
 } from "lucide-react";
 import { apiRequest } from "../lib/apiClient.js";
-import { StatusBadge } from "./OverviewPage.jsx";
+import StatusBadge from "../components/erp/StatusBadge.jsx";
 import Panel from "../components/ui/Panel.jsx";
 import Modal from "../components/ui/Modal.jsx";
+import reportFrame from "../../data/mock/reportPreview.html?raw";
 
 const moduleConfig = {
   "Sales orders": {
@@ -220,21 +221,6 @@ function renderValue(key, value) {
   if (key === "items") return `${value} items`;
   return value;
 }
-
-const reportFrame = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><style>
-body{font:14px Arial,sans-serif;color:#25283a;background:#fff;margin:0;padding:24px}
-h2{font-size:18px;margin:0 0 6px}p{color:#77798a;font-size:12px}
-label{display:block;font-size:12px;font-weight:600;margin:18px 0 6px}
-input{width:100%;box-sizing:border-box;padding:10px;border:1px solid #dedfe8;border-radius:6px}
-button{margin-top:12px;padding:10px 14px;border:0;border-radius:6px;background:#5847c2;color:white;font-weight:600;cursor:pointer}
-#result{padding:10px;border-radius:6px;background:#f2efff;color:#5242a8;display:none}
-</style></head><body>
-<h2>Quarterly revenue report</h2><p>Preview and prepare a report for your workspace.</p>
-<form id="report-form"><label for="report-name">Report name</label><input id="report-name" name="reportName" placeholder="e.g. Q4 revenue summary" required><button type="submit">Generate preview</button></form>
-<p id="result" role="status"></p><script>
-document.getElementById('report-form').addEventListener('submit',function(event){event.preventDefault();var name=document.getElementById('report-name').value;var result=document.getElementById('result');result.textContent='Preview ready: '+name;result.style.display='block';});
-</script></body></html>`;
 
 function ReportsContent({ onNavigate }) {
   return (

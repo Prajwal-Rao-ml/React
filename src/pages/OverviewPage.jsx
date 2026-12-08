@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import { apiRequest } from "../lib/apiClient.js";
 import Panel from "../components/ui/Panel.jsx";
+import { mockDashboard } from "../../data/mock/seedData.js";
+import StatusBadge from "../components/erp/StatusBadge.jsx";
 
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
@@ -81,7 +83,7 @@ export default function OverviewPage({ onNavigate, onNotify }) {
             <select className="period-select" aria-label="Revenue time period" defaultValue="30 days"><option>7 days</option><option>30 days</option><option>90 days</option><option>This year</option></select>
           </div>
           <div className="revenue-summary"><strong>{summary ? money.format(summary.revenue) : "—"}</strong><span><ArrowUpRight size={13} /> 12.8% <small>vs last month</small></span></div>
-          <RevenueChart values={summary?.revenueTrend ?? [42, 58, 49, 72, 64, 83, 75, 96, 71, 88, 79, 100]} />
+          <RevenueChart values={summary?.revenueTrend ?? mockDashboard.revenueTrend} />
           <div className="chart-months"><span>Jan</span><span>Feb</span><span>Mar</span><span>Apr</span><span>May</span><span>Jun</span><span>Jul</span><span>Aug</span><span>Sep</span><span>Oct</span><span>Nov</span><span>Dec</span></div>
         </Panel>
         <Panel className="attention-panel">
@@ -139,7 +141,3 @@ function RevenueChart({ values }) {
   );
 }
 
-export function StatusBadge({ status }) {
-  const tone = status.toLowerCase().replaceAll(" ", "-");
-  return <span className={`status-badge ${tone}`}><i />{status}</span>;
-}

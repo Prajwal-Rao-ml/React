@@ -42,5 +42,6 @@ Business records are held in memory and reset when the API server restarts. Cust
 - `src/context/` — shared Context workflow
 - `src/lib/` — API request helper
 - `src/styles/` — global application styles
+- `data/mock/` — shared seed records and report-preview fixture
 
 Python/Selenium tests are in `tests/`. The website has been refactored for the ERP workflow; its test suite is intentionally unchanged in this refactor step and is to be updated separately.

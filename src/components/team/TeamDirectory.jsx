@@ -3,16 +3,11 @@ import { ArrowDown, Plus, Search, Users, X } from "lucide-react";
 import Panel from "../ui/Panel.jsx";
 import AddMemberDialog from "./AddMemberDialog.jsx";
 import TeamTable from "./TeamTable.jsx";
-
-const initialUsers = [
-  { id: 1, name: "Avery Johnson", email: "avery@example.com", role: "Admin", status: "Active" },
-  { id: 2, name: "Jordan Lee", email: "jordan@example.com", role: "Editor", status: "Active" },
-  { id: 3, name: "Sam Rivera", email: "sam@example.com", role: "Viewer", status: "Pending" },
-];
+import { mockUsers } from "../../../data/mock/seedData.js";
 
 export default function TeamDirectory({ onNotify }) {
   const [query, setQuery] = useState("");
-  const [users, setUsers] = useState(initialUsers);
+  const [users, setUsers] = useState(mockUsers);
   const [showAddUser, setShowAddUser] = useState(false);
 
   const filteredUsers = users.filter((user) =>

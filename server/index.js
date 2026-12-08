@@ -1,5 +1,13 @@
 import cors from "cors";
 import express from "express";
+import {
+  mockCustomers,
+  mockDashboard,
+  mockInventory,
+  mockOrders,
+  mockProducts,
+  mockUsers,
+} from "../data/mock/seedData.js";
 
 const app = express();
 const port = Number(process.env.PORT) || 3001;
@@ -7,37 +15,13 @@ const port = Number(process.env.PORT) || 3001;
 app.use(cors());
 app.use(express.json());
 
-let users = [
-  { id: 1, name: "Avery Johnson", email: "avery@example.com", role: "Admin", status: "Active" },
-  { id: 2, name: "Jordan Lee", email: "jordan@example.com", role: "Editor", status: "Active" },
-  { id: 3, name: "Sam Rivera", email: "sam@example.com", role: "Viewer", status: "Pending" },
-];
-let nextUserId = 4;
-
-let customers = [
-  { id: "CUS-2041", name: "Acme Studio", email: "hello@acmestudio.co", company: "Acme Studio", status: "Active", spend: 24800 },
-  { id: "CUS-2042", name: "Morgan Chen", email: "morgan@northstar.io", company: "Northstar Labs", status: "Active", spend: 18450 },
-  { id: "CUS-2043", name: "Priya Patel", email: "priya@formandfield.com", company: "Form & Field", status: "Review", spend: 12300 },
-  { id: "CUS-2044", name: "Theo Martin", email: "theo@kindred.co", company: "Kindred Co.", status: "Active", spend: 9700 },
-];
-let nextCustomerId = 2045;
-
-let orders = [
-  { id: "ORD-1048", customer: "Acme Studio", date: "2026-12-07", total: 2840, status: "Processing", items: 4 },
-  { id: "ORD-1047", customer: "Northstar Labs", date: "2026-12-07", total: 1260, status: "Shipped", items: 2 },
-  { id: "ORD-1046", customer: "Form & Field", date: "2026-12-06", total: 3890, status: "Processing", items: 6 },
-  { id: "ORD-1045", customer: "Kindred Co.", date: "2026-12-06", total: 740, status: "Delivered", items: 1 },
-  { id: "ORD-1044", customer: "Acme Studio", date: "2026-12-05", total: 2150, status: "Delivered", items: 3 },
-];
-let nextOrderId = 1049;
-
-const inventory = [
-  { id: "SKU-0812", name: "Studio desk lamp", category: "Lighting", stock: 42, price: 89, status: "In stock" },
-  { id: "SKU-0813", name: "Linen task chair", category: "Furniture", stock: 8, price: 349, status: "Low stock" },
-  { id: "SKU-0814", name: "Arc floor lamp", category: "Lighting", stock: 0, price: 229, status: "Out of stock" },
-  { id: "SKU-0815", name: "Oak side table", category: "Furniture", stock: 26, price: 179, status: "In stock" },
-  { id: "SKU-0816", name: "Woven storage basket", category: "Storage", stock: 14, price: 54, status: "In stock" },
-];
+let users = structuredClone(mockUsers);
+let nextUserId = Math.max(...users.map((user) => user.id)) + 1;
+let customers = structuredClone(mockCustomers);
+let nextCustomerId = Math.max(...customers.map((customer) => Number(customer.id.split("-")[1]))) + 1;
+let orders = structuredClone(mockOrders);
+let nextOrderId = Math.max(...orders.map((order) => Number(order.id.split("-")[1]))) + 1;
+const inventory = structuredClone(mockInventory);
 
 app.get("/api/health", (_req, res) => {
   res.json({ status: "ok", service: "orbit-qa-api", timestamp: new Date().toISOString() });
@@ -46,11 +30,9 @@ app.get("/api/health", (_req, res) => {
 app.get("/api/dashboard/summary", (_req, res) => {
   res.json({
     data: {
-      revenue: 128430,
-      orders: orders.length + 1243,
-      customers: customers.length + 2482,
-      lowStock: inventory.filter((item) => item.stock > 0 && item.stock < 10).length + 11,
-      revenueTrend: [42, 58, 49, 72, 64, 83, 75, 96, 71, 88, 79, 100],
+      ...mockDashboard,
+      orders: mockDashboard.orders + orders.length - mockOrders.length,
+      customers: mockDashboard.customers + customers.length - mockCustomers.length,
     },
   });
 });
@@ -149,14 +131,7 @@ app.delete("/api/users/:id", (req, res) => {
 });
 
 app.get("/api/products", (_req, res) => {
-  res.json({
-    data: [
-      { id: "sku-101", name: "Cloud notebook", price: 18.5, inStock: true },
-      { id: "sku-102", name: "Desk plant", price: 24, inStock: true },
-      { id: "sku-103", name: "Ceramic mug", price: 12, inStock: false },
-    ],
-    total: 3,
-  });
+  res.json({ data: mockProducts, total: mockProducts.length });
 });
 
 app.post("/api/echo", (req, res) => {
