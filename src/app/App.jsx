@@ -14,6 +14,7 @@ import Topbar from "../components/layout/Topbar.jsx";
 import ERPModulePage from "../pages/ERPModulePage.jsx";
 import OverviewPage from "../pages/OverviewPage.jsx";
 import Toast from "../components/ui/Toast.jsx";
+import { useTranslation } from "../context/TranslationContext.jsx";
 
 const navigation = [
   { section: "WORKSPACE", items: [{ label: "Dashboard", icon: LayoutDashboard }] },
@@ -40,6 +41,18 @@ function getPageFromHash() {
 function App() {
   const [activePage, setActivePage] = useState(getPageFromHash);
   const [toast, setToast] = useState("");
+  const [theme, setTheme] = useState(() => window.localStorage.getItem("northstar-theme") === "dark" ? "dark" : "light");
+  const { language, changeLanguage } = useTranslation();
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme;
+    window.localStorage.setItem("northstar-theme", theme);
+  }, [theme]);
+
+  useEffect(() => {
+    document.documentElement.lang = language;
+    window.localStorage.setItem("northstar-language", language);
+  }, [language]);
 
   useEffect(() => {
     function syncPageFromHash() {
@@ -75,7 +88,16 @@ function App() {
   return (
     <AppLayout
       sidebar={<Sidebar activePage={activePage} navigation={navigation} onNavigate={navigateTo} onNotify={setToast} />}
-      topbar={<Topbar activePage={activePage} onNotify={setToast} />}
+      topbar={
+        <Topbar
+          activePage={activePage}
+          language={language}
+          onChangeLanguage={changeLanguage}
+          theme={theme}
+          onToggleTheme={() => setTheme((current) => current === "light" ? "dark" : "light")}
+          onNotify={setToast}
+        />
+      }
     >
       <div className="page-content">
         {renderPage()}

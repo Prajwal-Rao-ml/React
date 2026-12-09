@@ -201,6 +201,72 @@ h1 { margin-bottom: 6px; color: #292c3e; font: 700 24px "Manrope", sans-serif; l
 .toast > svg { color: #49a67a; }
 .toast button { display: grid; place-items: center; margin-left: 5px; padding: 2px; color: #91a297; border: 0; background: none; }
 
+.visually-hidden { width: 1px; height: 1px; position: absolute; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+.language-control select { height: 30px; padding: 0 7px; color: #66697a; border: 1px solid #eaebf0; border-radius: 6px; background: #fff; font-size: 9px; }
+.document-upload { position: relative; }
+.document-upload-button { min-height: 30px; padding: 0 8px; font-size: 9px; }
+.document-upload-menu { width: 270px; position: absolute; top: calc(100% + 10px); right: 0; z-index: 6; padding: 13px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); box-shadow: 0 8px 28px #25213b20; }
+.document-upload-copy { display: grid; gap: 5px; margin-bottom: 10px; }
+.document-upload-copy strong { color: #414456; font-size: 10px; }
+.document-upload-copy small { color: #898d9e; font-size: 8px; }
+.document-file-input { width: 100%; color: #66697a; font-size: 9px; }
+.document-list { display: grid; gap: 7px; margin: 11px 0 0; padding: 0; list-style: none; }
+.document-list li { display: flex; align-items: center; gap: 7px; color: #66697a; font-size: 9px; }
+.document-list li > span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.document-list li > svg { flex: 0 0 auto; color: #6a5dbe; }
+.document-list li > button { display: grid; place-items: center; padding: 2px; color: #898d9e; border: 0; background: transparent; }
+.document-list .document-empty { color: #898d9e; }
+
+html[data-theme="dark"] { color-scheme: dark; --ink: #f0f1f7; --muted: #a4a8ba; --border: #343746; --surface: #222533; }
+html[data-theme="dark"] body { color: var(--ink); background: #171923; }
+html[data-theme="dark"] .sidebar,
+html[data-theme="dark"] .topbar,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .erp-metric-card,
+html[data-theme="dark"] .modal { background: #202230; border-color: var(--border); }
+html[data-theme="dark"] .brand,
+html[data-theme="dark"] .workspace-copy strong,
+html[data-theme="dark"] .profile-copy strong,
+html[data-theme="dark"] .breadcrumb strong,
+html[data-theme="dark"] h1,
+html[data-theme="dark"] .erp-panel-heading h2,
+html[data-theme="dark"] .erp-metric-card > strong,
+html[data-theme="dark"] .finance-highlight > strong,
+html[data-theme="dark"] .finance-detail-row strong,
+html[data-theme="dark"] .modal-header h2,
+html[data-theme="dark"] .document-upload-copy strong { color: #f0f1f7; }
+html[data-theme="dark"] .nav-item,
+html[data-theme="dark"] .top-profile,
+html[data-theme="dark"] .global-search input,
+html[data-theme="dark"] .erp-search input,
+html[data-theme="dark"] .form-label,
+html[data-theme="dark"] .document-list li { color: #c2c5d2; }
+html[data-theme="dark"] .nav-item:hover,
+html[data-theme="dark"] .nav-item.active { background: #302d49; }
+html[data-theme="dark"] .workspace-switcher,
+html[data-theme="dark"] .help-card,
+html[data-theme="dark"] .global-search,
+html[data-theme="dark"] .icon-button,
+html[data-theme="dark"] .secondary-button,
+html[data-theme="dark"] .language-control select,
+html[data-theme="dark"] .period-select,
+html[data-theme="dark"] .erp-search,
+html[data-theme="dark"] .form-label input,
+html[data-theme="dark"] .form-label select,
+html[data-theme="dark"] .document-upload-menu,
+html[data-theme="dark"] .document-file-input { color: #d7d9e3; border-color: #3a3d4d; background: #282a39; }
+html[data-theme="dark"] .erp-table thead { background: #292b3a; }
+html[data-theme="dark"] .erp-table td,
+html[data-theme="dark"] .attention-row,
+html[data-theme="dark"] .quick-actions > button,
+html[data-theme="dark"] .finance-detail-row,
+html[data-theme="dark"] .module-table-footer { border-color: #343746; }
+html[data-theme="dark"] .erp-table td,
+html[data-theme="dark"] .finance-detail-row,
+html[data-theme="dark"] .attention-row strong,
+html[data-theme="dark"] .quick-actions strong { color: #c2c5d2; }
+html[data-theme="dark"] .report-frame { border-color: #3a3d4d; }
+
 @media (min-width: 1500px) { .page-content { padding-right: 48px; padding-left: 48px; } }
 @media (max-width: 1100px) {
   .sidebar { width: 215px; }
@@ -224,6 +290,8 @@ h1 { margin-bottom: 6px; color: #292c3e; font: 700 24px "Manrope", sans-serif; l
   .topbar-actions { gap: 8px; }
   .global-search { width: min(43vw, 190px); }
   .global-search kbd, .top-profile > span:not(.profile-avatar), .top-profile > svg { display: none; }
+  .document-upload-button { width: 30px; overflow: hidden; justify-content: flex-start; padding: 0 7px; font-size: 0; }
+  .language-control select { width: 43px; padding: 0 3px; font-size: 8px; }
   .breadcrumb { gap: 6px; font-size: 8px; }
   .page-content { padding: 22px 12px 18px; }
   .erp-page-heading { align-items: flex-start; flex-direction: column; }

@@ -4,7 +4,7 @@ import requests
 from selenium.webdriver.common.by import By
 from selenium.webdriver.common.keys import Keys
 from selenium.webdriver.support import expected_conditions as EC
-from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support.ui import Select, WebDriverWait
 
 
 def test_dashboard_renders_live_erp_summary(driver, base_url, api_base_url):
@@ -107,3 +107,66 @@ def test_inventory_search_filters_loaded_api_data(driver, base_url):
     rows = driver.find_elements(By.CSS_SELECTOR, ".erp-table tbody tr")
     assert len(rows) == 1
     assert "Arc floor lamp" in rows[0].text
+
+
+def test_language_can_be_changed_and_is_remembered(driver, base_url):
+    wait = WebDriverWait(driver, 10)
+    driver.get(base_url)
+
+    language = Select(driver.find_element(By.CSS_SELECTOR, '[data-testid="language-select"]'))
+    language.select_by_value("es")
+
+    wait.until(EC.text_to_be_present_in_element((By.TAG_NAME, "h1"), "Buenos días, Alex"))
+    assert "Inventario" in driver.find_element(By.CSS_SELECTOR, '[data-testid="nav-inventory"]').text
+    driver.refresh()
+
+    wait.until(EC.text_to_be_present_in_element((By.TAG_NAME, "h1"), "Buenos días, Alex"))
+    assert driver.find_element(By.CSS_SELECTOR, '[data-testid="language-select"]').get_attribute("value") == "es"
+
+
+def test_theme_can_be_toggled_and_is_remembered(driver, base_url):
+    driver.get(base_url)
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="theme-toggle"]').click()
+
+    assert driver.execute_script("return document.documentElement.dataset.theme") == "dark"
+    assert driver.execute_script("return getComputedStyle(document.body).backgroundColor") == "rgb(23, 25, 35)"
+    driver.refresh()
+
+    assert driver.execute_script("return document.documentElement.dataset.theme") == "dark"
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="theme-toggle"]').click()
+    assert driver.execute_script("return document.documentElement.dataset.theme") == "light"
+
+
+def test_document_can_be_selected_and_removed(driver, base_url, tmp_path):
+    wait = WebDriverWait(driver, 10)
+    document = tmp_path / "employee-handbook.pdf"
+    document.write_bytes(b"%PDF-1.4 test document")
+    driver.get(base_url)
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="upload-document-toggle"]').click()
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="document-file-input"]').send_keys(str(document))
+
+    wait.until(EC.text_to_be_present_in_element((By.CSS_SELECTOR, '[aria-label="Uploaded documents"]'), document.name))
+    driver.find_element(By.CSS_SELECTOR, f'[aria-label="Remove {document.name}"]').click()
+    wait.until(EC.text_to_be_present_in_element((By.CSS_SELECTOR, '[aria-label="Uploaded documents"]'), "No documents selected."))
+
+
+def test_document_upload_rejects_unsupported_file(driver, base_url, tmp_path):
+    wait = WebDriverWait(driver, 10)
+    document = tmp_path / "malware.exe"
+    document.write_bytes(b"not an accepted document")
+    driver.get(base_url)
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="upload-document-toggle"]').click()
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="document-file-input"]').send_keys(str(document))
+
+    wait.until(EC.text_to_be_present_in_element((By.CSS_SELECTOR, ".toast"), "Choose a PDF"))
+
+
+def test_document_upload_rejects_files_over_size_limit(driver, base_url, tmp_path):
+    wait = WebDriverWait(driver, 10)
+    document = tmp_path / "large-report.pdf"
+    document.write_bytes(b"x" * (10 * 1024 * 1024 + 1))
+    driver.get(base_url)
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="upload-document-toggle"]').click()
+    driver.find_element(By.CSS_SELECTOR, '[data-testid="document-file-input"]').send_keys(str(document))
+
+    wait.until(EC.text_to_be_present_in_element((By.CSS_SELECTOR, ".toast"), "Each document must be 10 MB or smaller."))

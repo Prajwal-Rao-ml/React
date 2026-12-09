@@ -15,10 +15,12 @@ import { apiRequest } from "../lib/apiClient.js";
 import Panel from "../components/ui/Panel.jsx";
 import { mockDashboard } from "../../data/mock/seedData.js";
 import StatusBadge from "../components/erp/StatusBadge.jsx";
+import { useTranslation } from "../context/TranslationContext.jsx";
 
 const money = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
 
 export default function OverviewPage({ onNavigate, onNotify }) {
+  const { t } = useTranslation();
   const [summary, setSummary] = useState(null);
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -44,10 +46,10 @@ export default function OverviewPage({ onNavigate, onNotify }) {
   }, []);
 
   const metrics = [
-    { title: "Total revenue", value: summary ? money.format(summary.revenue) : "—", change: "+12.8%", icon: CircleDollarSign, tone: "violet", trend: "up" },
-    { title: "Sales orders", value: summary?.orders?.toLocaleString() ?? "—", change: "+8.2%", icon: ShoppingCart, tone: "blue", trend: "up" },
-    { title: "Active customers", value: summary?.customers?.toLocaleString() ?? "—", change: "+4.6%", icon: Users, tone: "green", trend: "up" },
-    { title: "Low stock items", value: summary?.lowStock?.toString() ?? "—", change: "Needs attention", icon: Boxes, tone: "amber", trend: "down" },
+    { title: t("totalRevenue"), value: summary ? money.format(summary.revenue) : "—", change: "+12.8%", icon: CircleDollarSign, tone: "violet", trend: "up" },
+    { title: t("salesOrders"), value: summary?.orders?.toLocaleString() ?? "—", change: "+8.2%", icon: ShoppingCart, tone: "blue", trend: "up" },
+    { title: t("activeCustomers"), value: summary?.customers?.toLocaleString() ?? "—", change: "+4.6%", icon: Users, tone: "green", trend: "up" },
+    { title: t("lowStockItems"), value: summary?.lowStock?.toString() ?? "—", change: "Needs attention", icon: Boxes, tone: "amber", trend: "down" },
   ];
 
   return (
@@ -55,11 +57,11 @@ export default function OverviewPage({ onNavigate, onNotify }) {
       <section className="erp-page-heading">
         <div>
           <div className="eyebrow"><span className="eyebrow-dot" /> MONDAY, DECEMBER 7, 2026</div>
-          <h1>Good morning, Alex <span className="greeting-wave">✳</span></h1>
-          <p>Here’s what’s happening across your business today.</p>
+          <h1>{t("greeting")} <span className="greeting-wave">✳</span></h1>
+          <p>{t("dashboardDescription")}</p>
         </div>
         <button className="primary-button" onClick={() => onNavigate("Sales orders")} data-testid="create-order-shortcut">
-          <Plus size={16} /> Create sales order
+          <Plus size={16} /> {t("createOrder")}
         </button>
       </section>
 

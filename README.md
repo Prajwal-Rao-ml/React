@@ -46,6 +46,8 @@ Business records are held in memory and reset when the API server restarts. Cust
 
 Python/Selenium tests are in `tests/`.
 
+The UI supports English and Spanish, remembers the selected light/dark theme, and lets users select and remove PDF, DOC, DOCX, TXT, and CSV documents up to 10 MB. Document selection is currently browser-local; files are not sent to or stored by the API.
+
 ## Run the ERP tests
 
 Start the frontend and API in one terminal:

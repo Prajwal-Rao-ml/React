@@ -5,8 +5,11 @@ import {
   Settings2,
   Sparkles,
 } from "lucide-react";
+import { useTranslation } from "../../context/TranslationContext.jsx";
 
 export default function Sidebar({ activePage, navigation, onNavigate, onNotify }) {
+  const { t } = useTranslation();
+
   return (
     <aside className="sidebar">
       <a className="brand" href="#/dashboard" onClick={(event) => { event.preventDefault(); onNavigate("Dashboard"); }} aria-label="Northstar ERP dashboard">
@@ -21,7 +24,7 @@ export default function Sidebar({ activePage, navigation, onNavigate, onNotify }
       <nav className="main-nav" aria-label="Main navigation">
         {navigation.map(({ section, items }) => (
           <div className="nav-section" key={section}>
-            <div className="nav-caption">{section}</div>
+            <div className="nav-caption">{t(section.toLowerCase())}</div>
             {items.map(({ label, icon: Icon }) => (
               <button
                 className={`nav-item ${activePage === label ? "active" : ""}`}
@@ -30,7 +33,7 @@ export default function Sidebar({ activePage, navigation, onNavigate, onNotify }
                 aria-current={activePage === label ? "page" : undefined}
                 data-testid={`nav-${label.toLowerCase().replaceAll(" ", "-")}`}
               >
-                <Icon size={17} strokeWidth={1.8} /><span>{label}</span>
+                <Icon size={17} strokeWidth={1.8} /><span>{t(`nav.${label}`)}</span>
                 {label === "Sales orders" && <span className="nav-count">8</span>}
               </button>
             ))}
